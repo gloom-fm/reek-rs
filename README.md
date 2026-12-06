@@ -21,8 +21,7 @@ their rights under each project's license:
 | --- | --- | --- |
 | [Reek](https://github.com/troessner/reek) | Kevin Rutherford | MIT |
 | [Prism](https://github.com/ruby/prism) (`Prism::Translation::Parser`) | Ruby developers | MIT |
-| [parser](https://github.com/whitequark/parser) (comment association) | parser project contributors; Catherine (whitequark) | MIT |
-| [Ruby](https://github.com/ruby/ruby) (single-byte encoding tables) | Yukihiro Matsumoto | BSD-2-Clause |
+| [parser](https://github.com/whitequark/parser) (comment association) | parser project contributors; Catherine (whitequark); Ryan Davis, seattle.rb (parts derived from ruby_parser) | MIT |
 
 The full notices are in `THIRD_PARTY_NOTICES.md`.
 

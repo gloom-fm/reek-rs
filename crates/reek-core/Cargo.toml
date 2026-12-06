@@ -6,6 +6,7 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 homepage.workspace = true
+repository.workspace = true
 description = "Reek 6.5.0's code smells for Ruby, computed from Prism's syntax tree"
 readme = "README.md"
 keywords = ["ruby", "reek", "code-smells", "static-analysis", "prism"]

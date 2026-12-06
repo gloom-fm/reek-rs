@@ -39,7 +39,7 @@ cargo install reek-cli
 
 ## Building
 
-Rust 1.88 or later (encoding_rs 0.8.44 requires it) and Ruby 3.2 or later.
+Rust 1.88 or later (encoding_rs 0.8.44 requires it) and Ruby 3.3 or later.
 
 ```sh
 bundle install
@@ -54,8 +54,6 @@ If `bindgen` reports `'stdarg.h' file not found`, `libclang` cannot find its own
 ```bash
 export BINDGEN_EXTRA_CLANG_ARGS="-I/usr/lib/clang/22/include"
 ```
-
-Ruby 3.2's headers also need `-include stdbool.h` there with clang 22.
 
 ## Ruby API
 

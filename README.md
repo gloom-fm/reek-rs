@@ -6,6 +6,25 @@ message, source and parameters, in the same order) as Reek 6.5.0, or raises
 the same `Reek::Errors` class with the same message. `.reek.yml` files and
 `:reek:` source comments are read as Reek reads them, errors included.
 
+## Credit
+
+The code in `reek_rs` was generated from the work of Reek's authors:
+[Reek](https://github.com/troessner/reek) 6.5.0, the Ruby gem by Kevin
+Rutherford, Timo Roessner, Matijs van Zuijlen, Piotr Szotkowski and its
+contributors, whose smell detectors, messages and configuration it
+reproduces. All credit for the design of those detectors goes to them.
+
+`reek_rs` ports code from these projects, whose copyright holders keep
+their rights under each project's license:
+
+| Project | Copyright | License |
+| --- | --- | --- |
+| [Reek](https://github.com/troessner/reek) | Kevin Rutherford | MIT |
+| [Prism](https://github.com/ruby/prism) (`Prism::Translation::Parser`) | Ruby developers | MIT |
+| [parser](https://github.com/whitequark/parser) (comment association) | parser project contributors; Catherine (whitequark) | MIT |
+| [Ruby](https://github.com/ruby/ruby) (single-byte encoding tables) | Yukihiro Matsumoto | BSD-2-Clause |
+
+The full notices are in `THIRD_PARTY_NOTICES.md`.
 
 ## Layout
 

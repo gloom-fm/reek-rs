@@ -1,0 +1,16 @@
+[package]
+name = "reek_rs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+reek-core = { path = "../../crates/reek-core" }
+magnus = "0.9"
+rayon.workspace = true

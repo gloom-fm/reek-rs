@@ -1,0 +1,10 @@
+/target/
+/tmp/
+/vendor/
+/parity/vendor/
+/lib/reek_rs/*.so
+/lib/reek_rs/*.bundle
+/lib/reek_rs/*/
+/pkg/
+Gemfile.lock
+parity/Gemfile.lock

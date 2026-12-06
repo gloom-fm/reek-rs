@@ -1,0 +1,2 @@
+x = "\xff"
+# encoding: binary

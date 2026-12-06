@@ -1,0 +1,19 @@
+[package]
+name = "reek-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Reek 6.5.0's code smells for Ruby, computed from Prism's syntax tree"
+readme = "README.md"
+keywords = ["ruby", "reek", "code-smells", "static-analysis", "prism"]
+categories = ["development-tools"]
+
+[dependencies]
+encoding_rs = "0.8.44"
+indexmap.workspace = true
+onig.workspace = true
+onig_sys = "69.9.3"
+ruby-prism.workspace = true
+yaml-rust2.workspace = true

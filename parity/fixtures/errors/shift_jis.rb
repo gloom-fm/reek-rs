@@ -1,0 +1,3 @@
+# encoding: shift_jis
+x = "‚ "
+y = 1

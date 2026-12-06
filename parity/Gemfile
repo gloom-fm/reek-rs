@@ -1,0 +1,5 @@
+# Oracle environment: the reference Reek and the parser gem it parses with.
+source "https://rubygems.org"
+
+gem "reek", "6.5.0"
+gem "parser", "3.3.14.0"

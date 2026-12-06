@@ -1,0 +1,20 @@
+[package]
+name = "reek-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "reek-rs: Reek 6.5.0's code smells for Ruby files, as JSON"
+readme = "README.md"
+keywords = ["ruby", "reek", "code-smells", "static-analysis", "cli"]
+categories = ["development-tools", "command-line-utilities"]
+
+[dependencies]
+reek-core = { version = "0.1.0", path = "../reek-core" }
+rayon.workspace = true
+serde_json.workspace = true
+
+[[bin]]
+name = "reek-rs"
+path = "src/main.rs"

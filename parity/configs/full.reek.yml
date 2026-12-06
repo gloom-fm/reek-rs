@@ -1,0 +1,56 @@
+# A configuration using every kind of setting, for parity runs:
+#   REEK_CONFIG=configs/full.reek.yml ./run.sh PATHS...
+---
+detectors:
+  TooManyStatements:
+    max_statements: 3
+    exclude:
+      - "/^Reek::Context/"
+      - initialize
+  FeatureEnvy:
+    enabled: false
+  UncommunicativeVariableName:
+    accept:
+      - "/^[a-z]$/"
+      - e
+    reject:
+      - "/^.$/"
+      - "/[0-9]$/"
+  LongParameterList:
+    max_params: 2
+    overrides:
+      initialize:
+        max_params: 4
+  DuplicateMethodCall:
+    max_calls: 2
+    allow_calls:
+      - "context."
+      - "/exp\\.(type|children)/"
+  NestedIterators:
+    max_allowed_nesting: 2
+    ignore_iterators:
+      - each_with_object
+  UnusedPrivateMethod:
+    enabled: true
+  UtilityFunction:
+    public_methods_only: true
+  DataClump:
+    max_copies: 1
+    min_clump_size: 3
+  TooManyMethods:
+    max_methods: 8
+  IrresponsibleModule:
+    exclude:
+      - "/Helpers/"
+directories:
+  "**/smell_detectors":
+    TooManyStatements:
+      max_statements: 8
+  "**/ast/**":
+    NilCheck:
+      enabled: false
+  "lib/reek/context":
+    InstanceVariableAssumption:
+      enabled: false
+exclude_paths:
+  - lib/reek/cli

@@ -1,20 +1,20 @@
-# reek_rs
+# reek-rs
 
 Reek 6.5.0's code smells, computed in Rust from Prism's syntax tree. For any
-Ruby file, `reek_rs` returns the same smells (smell type, context, lines,
+Ruby file, `reek-rs` returns the same smells (smell type, context, lines,
 message, source and parameters, in the same order) as Reek 6.5.0, or raises
 the same `Reek::Errors` class with the same message. `.reek.yml` files and
 `:reek:` source comments are read as Reek reads them, errors included.
 
 ## Credit
 
-The code in `reek_rs` was generated from the work of Reek's authors:
+The code in `reek-rs` was generated from the work of Reek's authors:
 [Reek](https://github.com/troessner/reek) 6.5.0, the Ruby gem by Kevin
 Rutherford, Timo Roessner, Matijs van Zuijlen, Piotr Szotkowski and its
 contributors, whose smell detectors, messages and configuration it
 reproduces. All credit for the design of those detectors goes to them.
 
-`reek_rs` ports code from these projects, whose copyright holders keep
+`reek-rs` ports code from these projects, whose copyright holders keep
 their rights under each project's license:
 
 | Project | Copyright | License |
@@ -157,5 +157,5 @@ the syntax probes and the standard library under Ruby 3.2.10 (907 files),
 
 ## License
 
-MIT (see `LICENSE`). `reek_rs` ports code from Reek and other projects;
+MIT (see `LICENSE`). `reek-rs` ports code from Reek and other projects;
 their notices are in `THIRD_PARTY_NOTICES.md`.

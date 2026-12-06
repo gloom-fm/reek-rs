@@ -1,6 +1,6 @@
 # Third-party notices
 
-`reek_rs` ports code from the projects below. Their copyright notices and
+`reek-rs` ports code from the projects below. Their copyright notices and
 licenses apply to the parts ported from them.
 
 ## Reek 6.5.0

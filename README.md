@@ -1,29 +1,13 @@
 # reek-rs
 
-Reek 6.5.0's code smells, computed in Rust from Prism's syntax tree. For any
-Ruby file, `reek-rs` returns the same smells (smell type, context, lines,
-message, source and parameters, in the same order) as Reek 6.5.0, or raises
-the same `Reek::Errors` class with the same message. `.reek.yml` files and
-`:reek:` source comments are read as Reek reads them, errors included.
+> [!WARNING]
+> This is a vibe coded, pseudo port of the [Reek](https://github.com/troessner/reek) Ruby gem. Use at your own risk. When things go right, credit goes to the authors this code is based on. When things go wrong, blame goes to you for installing it.
 
 ## Credit
 
-The code in `reek-rs` was generated from the work of Reek's authors:
-[Reek](https://github.com/troessner/reek) 6.5.0, the Ruby gem by Kevin
-Rutherford, Timo Roessner, Matijs van Zuijlen, Piotr Szotkowski and its
-contributors, whose smell detectors, messages and configuration it
-reproduces. All credit for the design of those detectors goes to them.
+The code in `reek-rs` was generated from the work of Kevin Rutherford, Timo Roessner, Matijs van Zuijlen, Piotr Szotkowski and the other contributors to [Reek](https://github.com/troessner/reek). All credit for the design of the smell detectors this is based on goes to them.
 
-`reek-rs` ports code from these projects, whose copyright holders keep
-their rights under each project's license:
-
-| Project | Copyright | License |
-| --- | --- | --- |
-| [Reek](https://github.com/troessner/reek) | Kevin Rutherford | MIT |
-| [Prism](https://github.com/ruby/prism) (`Prism::Translation::Parser`) | Ruby developers | MIT |
-| [parser](https://github.com/whitequark/parser) (comment association) | parser project contributors; Catherine (whitequark); Ryan Davis, seattle.rb (parts derived from ruby_parser) | MIT |
-
-The full notices are in `THIRD_PARTY_NOTICES.md`.
+See `THIRD_PARTY_NOTICES.md`, for all notices.
 
 ## Layout
 
@@ -36,18 +20,11 @@ parity/             oracles, comparers, fixtures, configuration and table genera
 test/               Ruby tests: ReekRs against ::Reek
 ```
 
-`reek-core` follows Reek's pipeline. `translate` turns Prism's tree into the
-tree the parser gem builds (a port of `Prism::Translation::Parser`), with
-parser-gem comment association. `context` ports `ContextBuilder`, and
-`detectors/` has one file per smell detector. `config` ports
-`AppConfiguration`, its file finder, schema validation and directory
-directives, and `code_comment` ports `CodeComment`. `yaml` loads YAML as
-Psych's `safe_load` does.
-
 ## Installing
 
-As a Ruby gem (builds the extension with Cargo, so it needs Rust 1.85 or
-later):
+The Ruby gem builds the extension with Cargo, so you will need Rust 1.85 or later.
+
+As a Ruby gem:
 
 ```sh
 gem install reek_rs
@@ -72,9 +49,13 @@ cargo test && cargo clippy --all-targets
 cargo build --release -p reek-cli
 ```
 
-If bindgen reports `'stdarg.h' file not found`, libclang cannot find its own
-headers; point it at them, for example
-`BINDGEN_EXTRA_CLANG_ARGS="-I/usr/lib/clang/22/include"`.
+If `bindgen` reports `'stdarg.h' file not found`, `libclang` cannot find its own headers. You'll need to point it at them, for example (use the path of your installed clang):
+
+```bash
+export BINDGEN_EXTRA_CLANG_ARGS="-I/usr/lib/clang/22/include"
+```
+
+Ruby 3.2's headers also need `-include stdbool.h` there with clang 22.
 
 ## Ruby API
 
@@ -124,10 +105,6 @@ reek-rs --smells [--config FILE] PATHS...   # one JSON line per file
 reek-rs --dump-ast PATHS...                 # the parser-gem tree Reek examines
 ```
 
-Without `--config`, the configuration file is found as Reek finds it: the
-first `.reek.yml` in the current directory or a directory above it, else in
-the home directory.
-
 ## Parity harness
 
 ```sh
@@ -138,24 +115,13 @@ REEK_CONFIG=configs/full.reek.yml ./run.sh path/to/code
 ./ast_run.sh path/to/code ...  # compares trees instead of smells
 ```
 
-`run.sh` examines the files with real Reek (`oracle.rb`, pinned to reek 6.5.0
-and parser 3.3.14.0) and with `reek-rs --smells`, then `compare.rb` diffs
-every smell and error. `ast_run.sh` does the same for the tree Reek builds
-(`ast_oracle.rb`, `ast_compare.rb`), reporting the first node that differs.
+`run.sh` examines the files with both the original Reek gem (`oracle.rb`) and `reek-rs --smells`, then `compare.rb` diffs every smell and error. `ast_run.sh` does the same for the tree Reek builds (`ast_oracle.rb`, `ast_compare.rb`).
 
-`ruby generate_single_byte_encodings.rb` rewrites Ruby's single-byte
-transcoding tables in `crates/reek-core/src/single_byte_encodings.rs`.
-`QUIRKS.md` lists Reek behavior matched on purpose; `../DIVERGENCES.md` lists
-the known differences.
-
-Checked so far: every `.rb` file in the installed gems of a Ruby 3.3 setup
-(20,481 files) except 39 generated parsers over 200 KB, on which Reek takes
-more than 15 minutes each; plus Reek's own source with
-`parity/configs/full.reek.yml`. Smells and trees also match on the fixtures,
-the syntax probes and the standard library under Ruby 3.2.10 (907 files),
-3.4.13 (981 files) and 4.0.10 (727 files).
+On parity:
+- `parity/generate_single_byte_encodings.rb` rewrites Ruby's single-byte transcoding tables in `crates/reek-core/src/single_byte_encodings.rs`
+- `parity/QUIRKS.md` lists behavior from Reek we're intentionally matching
+- `DIVERGENCES.md` lists known differences
 
 ## License
 
-MIT (see `LICENSE`). `reek-rs` ports code from Reek and other projects;
-their notices are in `THIRD_PARTY_NOTICES.md`.
+MIT (see `LICENSE`). `reek-rs` ports code from Reek and other projects. Their notices are in `THIRD_PARTY_NOTICES.md`.

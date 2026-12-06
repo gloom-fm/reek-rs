@@ -9,7 +9,7 @@ Gem::Specification.new do |spec|
     source and parameters), configuration files and comment directives, without the
     parser gem.
   TEXT
-  spec.authors = ["Eric"]
+  spec.authors = ["Eric Burns"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.1"
 

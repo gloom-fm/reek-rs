@@ -18,6 +18,7 @@ Gem::Specification.new do |spec|
     "lib/**/*.rb",
     "ext/reek_rs/**/*.{rb,rs,toml}",
     "crates/reek-core/**/*.{rs,toml}",
+    "crates/reek-cli/**/*.{rs,toml}",
     "Cargo.toml", "Cargo.lock",
     "README.md", "DIVERGENCES.md", "LICENSE", "THIRD_PARTY_NOTICES.md"
   ]

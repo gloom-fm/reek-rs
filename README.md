@@ -27,7 +27,7 @@ The Ruby gem builds the extension with Cargo, so you will need Rust 1.88 or late
 As a Ruby gem:
 
 ```sh
-gem install reek_rs
+gem install reek-rs
 ```
 
 As a Rust library or the `reek-rs` binary:

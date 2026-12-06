@@ -1,7 +1,7 @@
 require_relative "lib/reek_rs/version"
 
 Gem::Specification.new do |spec|
-  spec.name = "reek_rs"
+  spec.name = "reek-rs"
   spec.version = ReekRs::VERSION
   spec.summary = "Reek #{ReekRs::REEK_COMPAT} code smells, computed in Rust from Prism's syntax tree"
   spec.description = <<~TEXT

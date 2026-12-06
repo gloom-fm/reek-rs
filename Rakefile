@@ -4,7 +4,7 @@ require "bundler/gem_tasks"
 require "rake/testtask"
 require "rb_sys/extensiontask"
 
-GEMSPEC = Gem::Specification.load("reek_rs.gemspec")
+GEMSPEC = Gem::Specification.load("reek-rs.gemspec")
 
 RbSys::ExtensionTask.new("reek_rs", GEMSPEC) do |ext|
   ext.lib_dir = "lib/reek_rs"

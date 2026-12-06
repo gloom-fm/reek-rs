@@ -8,3 +8,5 @@
 /pkg/
 Gemfile.lock
 parity/Gemfile.lock
+/.bundle/
+/parity/.bundle/

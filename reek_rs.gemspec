@@ -10,6 +10,7 @@ Gem::Specification.new do |spec|
     parser gem.
   TEXT
   spec.authors = ["Eric Burns"]
+  spec.homepage = "https://gloom.fm"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.1"
 

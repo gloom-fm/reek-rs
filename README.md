@@ -22,7 +22,7 @@ test/               Ruby tests: ReekRs against ::Reek
 
 ## Installing
 
-The Ruby gem builds the extension with Cargo, so you will need Rust 1.85 or later.
+The Ruby gem builds the extension with Cargo, so you will need Rust 1.88 or later.
 
 As a Ruby gem:
 
@@ -39,7 +39,7 @@ cargo install reek-cli
 
 ## Building
 
-Rust 1.85 or later (magnus 0.9 requires it) and Ruby 3.1 or later.
+Rust 1.88 or later (encoding_rs 0.8.44 requires it) and Ruby 3.2 or later.
 
 ```sh
 bundle install

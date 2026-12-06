@@ -5,7 +5,7 @@ members = ["crates/reek-core", "crates/reek-cli", "ext/reek_rs"]
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.85" # magnus 0.9 requires 1.85
+rust-version = "1.88" # encoding_rs 0.8.44 requires 1.88
 license = "MIT"
 authors = ["Eric Burns"]
 homepage = "https://gloom.fm"
